@@ -1,0 +1,47 @@
+<mat-card class="module-card">
+  <main class="container mx-auto px-4 py-8">
+    <section class="p-6 space-y-4">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-bold">Producto Detalle</h1>
+      </header>
+      <hr class="border-gray-200" />
+      <div class="grid">
+        @if (producto(); as item) {
+          <mat-card class="h-full" appearance="outlined">
+            <mat-card-header>
+              <img
+                mat-card-avatar
+                [src]="item.thumbnail"
+                [alt]="item.title"
+                class="example-header-image"
+              />
+              <mat-card-title class="text-base md:text-lg line-clamp-2">{{
+                item.title
+              }}</mat-card-title>
+              <mat-card-subtitle>{{ item.category }}</mat-card-subtitle>
+            </mat-card-header>
+            <img
+              mat-card-image
+              [src]="item.images[pageIndex()] ?? 0"
+              [alt]="'Photo of ' + producto()?.title"
+            />
+            @if (item.images.length > 1) {
+              <mat-paginator
+                (page)="handlePageEvent($event)"
+                [length]="item.images.length"
+                [pageSize]="1"
+                [hidePageSize]="true"
+              >
+              </mat-paginator>
+            }
+            <mat-card-content>
+              <p><strong>Precio: </strong>{{ item.price }}</p>
+              <p><strong>Calificación: </strong>{{ item.rating }}</p>
+              <p>{{ item.description }}</p>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </section>
+  </main>
+</mat-card>

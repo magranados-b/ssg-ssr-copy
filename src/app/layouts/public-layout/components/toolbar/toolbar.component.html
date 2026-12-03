@@ -1,0 +1,63 @@
+<mat-toolbar>
+  <span>TechStore</span>
+  <span class="example-spacer"></span>
+  <a
+    mat-button
+    routerLink=""
+    routerLinkActive="!bg-blue-100 !text-blue-700"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >Inicio</a
+  >
+  <a
+    mat-button
+    routerLink="productos"
+    routerLinkActive="!bg-blue-100 !text-blue-700"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >Productos</a
+  >
+  <a
+    mat-button
+    routerLink="ofertas"
+    routerLinkActive="!bg-blue-100 !text-blue-700"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >Ofertas</a
+  >
+  <a
+    mat-button
+    routerLink="nosotros"
+    routerLinkActive="!bg-blue-100 !text-blue-700"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >Nosotros</a
+  >
+  <a
+    mat-button
+    routerLink="contacto"
+    routerLinkActive="!bg-blue-100 !text-blue-700"
+    [routerLinkActiveOptions]="{ exact: true }"
+    >Contacto</a
+  >
+  <button
+    matIconButton
+    [matMenuTriggerFor]="menu"
+    class="example-icon"
+    aria-label="Botón de configuración"
+  >
+    <mat-icon>account_circle</mat-icon>
+  </button>
+</mat-toolbar>
+<mat-menu #menu="matMenu">
+  <button mat-menu-item>
+    <mat-icon>format_paint</mat-icon>
+    <mat-slide-toggle [checked]="checked()" (change)="onToggleChange($event)">
+      @if (checked()) {
+        <span>Dark Mode</span>
+      } @else {
+        <span>Light Mode</span>
+      }
+    </mat-slide-toggle>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>logout</mat-icon>
+    <span>Cerrar sesión</span>
+  </button>
+</mat-menu>

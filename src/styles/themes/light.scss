@@ -1,0 +1,14 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((color: (primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    ));
+
+  @include mat.toolbar-overrides((container-background-color: #ffffff,
+      container-text-color: #1e293b,
+    ));
+}

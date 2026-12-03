@@ -1,0 +1,54 @@
+<mat-card class="module-card">
+  <main class="container mx-auto px-4 py-8">
+    <section class="p-6 space-y-4">
+      <header class="space-y-2">
+        <h1 class="text-3xl font-bold">Productos</h1>
+        <p class="text-gray-500">
+          Explora nuestro catálogo de productos y encuentra lo que necesitas.
+        </p>
+      </header>
+      <hr class="border-gray-200" />
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
+      >
+        @for (producto of productos(); track producto.id) {
+          <mat-card class="h-full" appearance="outlined">
+            <mat-card-header>
+              <img
+                mat-card-avatar
+                [src]="producto.thumbnail"
+                [alt]="producto.title"
+                class="example-header-image"
+              />
+              <mat-card-title
+                class="text-base md:text-lg line-clamp-2"
+                (click)="verDetalleProducto(producto.id)"
+                style="cursor: pointer;">{{ producto.title }}</mat-card-title
+              >
+              <mat-card-subtitle>{{ producto.category }}</mat-card-subtitle>
+            </mat-card-header>
+            <img
+              mat-card-image
+              [src]="getCurrentImage(producto)"
+              [alt]="'Photo of ' + producto.title"
+            />
+            @if (producto.images.length > 1) {
+              <mat-paginator
+                (page)="handlePageEvent($event, producto.id)"
+                [length]="producto.images.length"
+                [pageSize]="1"
+                [hidePageSize]="true"
+              >
+              </mat-paginator>
+            }
+            <mat-card-content>
+              <p><strong>Precio: </strong>{{ producto.price }}</p>
+              <p><strong>Calificación: </strong>{{ producto.rating }}</p>
+              <p>{{ producto.description }}</p>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </section>
+  </main>
+</mat-card>
