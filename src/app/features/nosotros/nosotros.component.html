@@ -5,6 +5,52 @@
         <h1 class="text-3xl font-bold">Nosotros</h1>
       </header>
       <hr class="border-gray-200" />
+
+      <section>
+        <h3>1. Entorno de ejecución</h3>
+        <p>{{ environment }}</p>
+      </section>
+
+      <hr />
+
+      <section>
+        <h3>2. Fecha y hora</h3>
+        <p>Fecha ISO: {{ isoDate }}</p>
+        <p>Fecha local: {{ localDate }}</p>
+        <p>Zona horaria: {{ timeZone }}</p>
+        <button (click)="getCurrentBrowserDate()">Actualizar fecha</button>
+      </section>
+
+      <hr />
+
+      <section>
+        <h3>3. Ancho de pantalla</h3>
+        <p>Ancho: {{ screenWidth }} px</p>
+        <button (click)="getScreenWidth()">Consultar ancho</button>
+      </section>
+
+      <hr />
+
+      <section>
+        <h3>4. Número aleatorio</h3>
+        <p>{{ randomNumber }}</p>
+        <button (click)="getRandomNumber()">Generar número</button>
+      </section>
+
+      <hr />
+
+      <section>
+        <h3>5. SessionStorage</h3>
+        <p>Tema almacenado: {{ storageTheme ?? 'Sin información' }}</p>
+        <button (click)="getStorageTheme()">Consultar tema</button>
+      </section>
+
+      <hr />
+
+      <section>
+        <h3>6. Ejecución del componente</h3>
+        <p>Contador: {{ componentExecution }}</p>
+      </section>
     </section>
   </main>
 </mat-card>

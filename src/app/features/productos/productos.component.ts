@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { Router } from '@angular/router';
+import { Meta, Title } from '@angular/platform-browser';
 
 @Component({
   imports: [MatButtonModule, MatCardModule, MatPaginatorModule],
@@ -21,6 +22,8 @@ export class ProductosComponent implements OnInit, OnDestroy {
   public errorMessage: WritableSignal<string> = signal<string>('');
   public imageIndexes: WritableSignal<Record<number, number>> = signal<Record<number, number>>({});
   private globalSubscription: Subscription = new Subscription();
+  private readonly title = inject(Title);
+  private readonly meta = inject(Meta);
 
   ngOnInit(): void {
     this.getProductos();
@@ -28,6 +31,16 @@ export class ProductosComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.globalSubscription.unsubscribe();
+  }
+
+  constructor() {
+    this.title.setTitle('Catálogo de productos | TechStore');
+
+    this.meta.updateTag({
+      name: 'description',
+      content:
+        'Explora nuestro catálogo de productos tecnológicos en TechStore. Descubre laptops, smartphones, accesorios y más.',
+    });
   }
 
   private getProductos(): void {

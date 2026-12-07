@@ -11,11 +11,8 @@ export class ProductosService {
 
   public getProductos(limit: number = 20, skip: number = 0): Observable<Product> {
     const params: HttpParams = new HttpParams().append('limit', limit).append('skip', skip);
-    const headers: HttpHeaders = new HttpHeaders({
-      Authorization: `Bearer`,
-    });
 
-    return this.httpClient.get<Product>(this.url, { headers, params });
+    return this.httpClient.get<Product>(this.url, { params });
   }
 
   public getProductoById(id: number): Observable<ProductElement> {
