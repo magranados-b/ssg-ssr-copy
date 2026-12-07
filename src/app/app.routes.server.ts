@@ -20,7 +20,7 @@ export const serverRoutes: ServerRoute[] = [
       const productosService: ProductosService = inject<ProductosService>(ProductosService);
 
       return await firstValueFrom(
-        productosService.getProductos().pipe(
+        productosService.getProductos(1, 0).pipe(
           map((product: Product) => product.products),
           map((products: ProductElement[]) =>
             products.map((product: ProductElement) => {
